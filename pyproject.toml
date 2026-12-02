@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cybertron-researcher"
+version = "0.1.0"
+description = "Autonomous Research Agent pipeline for extracting topic intelligence into the Cybertron Second Brain Wiki."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.28.0",
+    "pydantic>=2.10.0",
+    "click>=8.1.0",
+    "python-dotenv>=1.0.0",
+    "google-genai>=0.1.0",
+    "tenacity>=8.0.0"
+]
+
+[project.scripts]
+cyber-research = "cybertron_researcher.cli:main"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
